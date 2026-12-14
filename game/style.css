@@ -1,0 +1,253 @@
+/* Stillwater Cove — system fonts only, no external assets. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: #10151c;
+  color: #e8eef4;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+#scene {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0d1622;
+  display: block;
+}
+
+.panel {
+  background: rgba(14, 22, 34, 0.82);
+  border: 1px solid rgba(160, 200, 235, 0.25);
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+/* HUD */
+#hud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 18px;
+  padding: 8px 16px;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  z-index: 3;
+}
+.hud-item b { color: #ffd77a; font-weight: 600; }
+
+/* side panels */
+#log-panel {
+  position: absolute;
+  top: 58px;
+  right: 12px;
+  width: 230px;
+  max-height: calc(100% - 140px);
+  overflow: auto;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  z-index: 3;
+}
+#log-panel h2 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #9cc3e8;
+  margin: 6px 0 6px;
+}
+#log-panel h2:first-child { margin-top: 0; }
+#catch-list { list-style: none; }
+#catch-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 0;
+  border-bottom: 1px dotted rgba(160, 200, 235, 0.15);
+}
+#catch-list li .wt { color: #9cc3e8; }
+#day-totals { color: #ffd77a; margin: 6px 0; }
+
+#species-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.species-cell {
+  aspect-ratio: 3 / 2;
+  border-radius: 6px;
+  border: 1px solid rgba(160, 200, 235, 0.18);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.species-cell canvas { width: 100%; height: 100%; display: block; }
+.species-cell.new-spec { border-color: #ffd77a; box-shadow: 0 0 6px rgba(255, 215, 122, 0.4); }
+
+/* shop */
+#shop-panel {
+  position: absolute;
+  bottom: 44px;
+  left: 12px;
+  width: 250px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  z-index: 3;
+}
+#shop-panel h2 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #9cc3e8;
+  margin: 6px 0;
+}
+#shop-panel h2:first-child { margin-top: 0; }
+#shop-panel button {
+  display: block;
+  width: 100%;
+  margin: 4px 0;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  color: #e8eef4;
+  background: rgba(60, 90, 130, 0.45);
+  border: 1px solid rgba(160, 200, 235, 0.3);
+  border-radius: 6px;
+  cursor: pointer;
+}
+#shop-panel button:hover { background: rgba(80, 120, 170, 0.55); }
+#shop-panel button:disabled { opacity: 0.45; cursor: default; }
+#shop-panel button.active { border-color: #ffd77a; color: #ffd77a; }
+#shop-panel button .price { float: right; color: #ffd77a; }
+
+/* fight bar */
+#fight-bar {
+  position: absolute;
+  bottom: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 420px;
+  padding: 10px 14px 12px;
+  z-index: 4;
+  background: rgba(14, 22, 34, 0.82);
+  border: 1px solid rgba(160, 200, 235, 0.25);
+  border-radius: 10px;
+}
+#fight-track {
+  position: relative;
+  height: 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+#fight-safe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(120, 220, 160, 0.35);
+  border-left: 1px solid #7de0a6;
+  border-right: 1px solid #7de0a6;
+}
+#fight-fish {
+  position: absolute;
+  top: -2px;
+  width: 12px;
+  height: 20px;
+  border-radius: 4px;
+  background: #ffd77a;
+  box-shadow: 0 0 8px rgba(255, 215, 122, 0.8);
+  transform: translateX(-6px);
+}
+#tension-track {
+  height: 10px;
+  margin-top: 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+#tension-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7de0a6, #ffd77a 60%, #ff6a5e);
+}
+#fight-label {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #9cc3e8;
+}
+
+/* overlays */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 12, 20, 0.35);
+  z-index: 6;
+}
+.overlay.hidden, .hidden { display: none; }
+.card {
+  min-width: 320px;
+  max-width: 420px;
+  padding: 20px 24px;
+  text-align: center;
+}
+.card h2 { color: #ffd77a; margin-bottom: 8px; font-size: 20px; }
+.card p { font-size: 14px; line-height: 1.5; }
+.card .new { color: #ffd77a; font-weight: 600; letter-spacing: 0.04em; margin-top: 6px; }
+.card button {
+  margin-top: 14px;
+  padding: 8px 22px;
+  font: inherit;
+  font-size: 14px;
+  color: #10151c;
+  background: #ffd77a;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.card button:hover { background: #ffe3a0; }
+#catch-fish { display: block; margin: 0 auto 8px; }
+#dusk-list { list-style: none; margin: 10px 0 0; font-size: 13.5px; text-align: left; }
+#dusk-list li { display: flex; justify-content: space-between; padding: 3px 0; gap: 16px; }
+#dusk-list li span:last-child { color: #ffd77a; }
+
+/* help + toast */
+#help {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(180, 205, 230, 0.75);
+  z-index: 3;
+  pointer-events: none;
+}
+#toast {
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 16px;
+  font-size: 14px;
+  color: #ffd77a;
+  background: rgba(14, 22, 34, 0.85);
+  border: 1px solid rgba(255, 215, 122, 0.4);
+  border-radius: 999px;
+  z-index: 5;
+  pointer-events: none;
+}

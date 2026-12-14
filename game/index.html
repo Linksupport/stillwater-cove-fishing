@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stillwater Cove — a day of fishing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="720"></canvas>
+
+  <!-- top HUD: stays out of the water -->
+  <header id="hud" class="panel">
+    <span id="tod" class="hud-item">Dawn</span>
+    <span id="coins" class="hud-item">0 coins</span>
+    <span id="catches" class="hud-item">0 caught</span>
+    <span id="gear" class="hud-item">Bait: worm</span>
+  </header>
+
+  <!-- right: day log and species -->
+  <aside id="log-panel" class="panel">
+    <h2>Day Log</h2>
+    <ul id="catch-list"></ul>
+    <p id="day-totals">Nothing yet today.</p>
+    <h2>Species</h2>
+    <div id="species-grid"></div>
+  </aside>
+
+  <!-- bottom left: shop -->
+  <aside id="shop-panel" class="panel">
+    <h2>Tackle Shop</h2>
+    <div id="shop-baits"></div>
+    <div id="shop-gear"></div>
+  </aside>
+
+  <!-- reel minigame, appears during a fight -->
+  <div id="fight-bar" class="hidden">
+    <div id="fight-track">
+      <div id="fight-safe"></div>
+      <div id="fight-fish"></div>
+    </div>
+    <div id="tension-track"><div id="tension-fill"></div></div>
+    <div id="fight-label">Hold to reel — mind the tension</div>
+  </div>
+
+  <!-- catch card -->
+  <div id="catch-card" class="overlay hidden">
+    <div class="card panel">
+      <canvas id="catch-fish" width="220" height="120"></canvas>
+      <h2 id="catch-name">—</h2>
+      <p id="catch-details">—</p>
+      <p id="catch-new" class="new hidden">New species!</p>
+      <button id="catch-ok" type="button">Keep it</button>
+    </div>
+  </div>
+
+  <!-- dusk summary -->
+  <div id="dusk-summary" class="overlay hidden">
+    <div class="card panel">
+      <h2>Dusk</h2>
+      <p id="dusk-line">The day was worth…</p>
+      <ul id="dusk-list"></ul>
+      <button id="next-day" type="button">Sleep till dawn</button>
+    </div>
+  </div>
+
+  <!-- controls help -->
+  <footer id="help">
+    Mouse aims · hold to power the cast · click/space to hook · hold to reel · 1-3 bait · &larr;&rarr; aim · M mute
+  </footer>
+
+  <div id="toast" class="hidden"></div>
+</div>
+
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
